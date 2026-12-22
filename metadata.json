@@ -1,0 +1,6 @@
+{
+  "name": "Shri Barvala Baval Primary School",
+  "description": "Official showcase portal for Shri Barvala Baval Primary School (UDISE 24130700801), Amreli, Gujarat — featuring Maths-Science Fair achievements, AIF DEEPSHALA digital classrooms, real campus gallery, AY 2026-27 teaching faculty directory, voice navigation, and a student knowledge corner.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
