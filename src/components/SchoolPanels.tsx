@@ -24,6 +24,15 @@ interface CitationSource {
   title: string;
 }
 
+function safeHttpUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function SchoolPanels({
   panel,
   lang,
@@ -577,19 +586,23 @@ export function SchoolPanels({
                         {lang === 'gu' ? 'સંદર્ભ સ્ત્રોતો' : 'Sources'}
                       </p>
                       <ul className="space-y-1.5">
-                        {sources.map((s) => (
-                          <li key={s.url}>
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs text-[#D6B37C] hover:underline break-all"
-                            >
-                              {s.title}
-                              <ExternalLink className="w-3 h-3 shrink-0" />
-                            </a>
-                          </li>
-                        ))}
+                        {sources.map((s) => {
+                          const safeUrl = safeHttpUrl(s.url);
+                          if (!safeUrl) return null;
+                          return (
+                            <li key={safeUrl}>
+                              <a
+                                href={safeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs text-[#D6B37C] hover:underline break-all"
+                              >
+                                {s.title}
+                                <ExternalLink className="w-3 h-3 shrink-0" />
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
